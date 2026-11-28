@@ -1,0 +1,51 @@
+data,periodo,modalidade,recomendacao,linha_preco,houve_troca
+2026-09-05,antes,corrida,Tênis de trilha,intermediaria,nao
+2026-09-07,antes,corrida,Tênis neutro versátil,premium,nao
+2026-09-08,antes,corrida,Tênis de competição,premium,sim
+2026-09-11,antes,corrida,Tênis de trilha,economica,sim
+2026-09-13,antes,corrida,Tênis de estabilidade,economica,nao
+2026-09-15,antes,corrida,Tênis de amortecimento máximo,intermediaria,nao
+2026-09-16,antes,futebol,Chuteira de campo leve,intermediaria,nao
+2026-09-18,antes,corrida,Tênis de amortecimento máximo,economica,nao
+2026-09-19,antes,corrida,Tênis de estabilidade,economica,nao
+2026-09-19,antes,corrida,Tênis de competição,intermediaria,sim
+2026-09-19,antes,futebol,Tênis de futsal,intermediaria,sim
+2026-09-23,antes,corrida,Tênis de competição,premium,nao
+2026-10-03,antes,corrida,Tênis de competição,premium,sim
+2026-10-03,antes,corrida,Tênis de trilha,economica,sim
+2026-10-07,antes,corrida,Tênis de estabilidade,intermediaria,nao
+2026-10-11,antes,futebol,Chuteira de campo leve,intermediaria,nao
+2026-10-11,antes,corrida,Tênis de trilha,premium,sim
+2026-10-12,antes,futebol,Chuteira de campo leve,premium,sim
+2026-10-12,antes,corrida,Tênis de competição,premium,nao
+2026-10-13,antes,futebol,Chuteira de campo resistente,economica,nao
+2026-10-18,antes,corrida,Tênis de estabilidade,premium,nao
+2026-10-22,antes,corrida,Tênis de competição,intermediaria,sim
+2026-10-23,antes,corrida,Tênis neutro versátil,intermediaria,nao
+2026-10-23,antes,corrida,Tênis de competição,premium,sim
+2026-10-28,antes,corrida,Tênis neutro versátil,intermediaria,nao
+2026-11-01,depois,corrida,Tênis de amortecimento máximo,premium,nao
+2026-11-02,depois,corrida,Tênis neutro versátil,intermediaria,nao
+2026-11-04,depois,corrida,Tênis de trilha,economica,nao
+2026-11-05,depois,corrida,Tênis de amortecimento máximo,intermediaria,nao
+2026-11-06,depois,corrida,Tênis de estabilidade,intermediaria,nao
+2026-11-07,depois,corrida,Tênis de estabilidade,economica,nao
+2026-11-08,depois,futebol,Tênis de futsal,economica,nao
+2026-11-08,depois,corrida,Tênis de competição,premium,nao
+2026-11-08,depois,corrida,Tênis de estabilidade,intermediaria,nao
+2026-11-09,depois,futebol,Chuteira de campo leve,intermediaria,nao
+2026-11-10,depois,futebol,Chuteira society,intermediaria,nao
+2026-11-12,depois,futebol,Chuteira society,economica,nao
+2026-11-13,depois,corrida,Tênis de estabilidade,economica,nao
+2026-11-14,depois,futebol,Chuteira de campo resistente,intermediaria,nao
+2026-11-16,depois,corrida,Tênis de trilha,premium,nao
+2026-11-17,depois,corrida,Tênis de estabilidade,economica,nao
+2026-11-19,depois,corrida,Tênis de amortecimento máximo,intermediaria,sim
+2026-11-20,depois,corrida,Tênis de estabilidade,intermediaria,nao
+2026-11-20,depois,corrida,Tênis de trilha,economica,nao
+2026-11-20,depois,corrida,Tênis de estabilidade,premium,nao
+2026-11-23,depois,futebol,Chuteira society,premium,nao
+2026-11-23,depois,corrida,Tênis de competição,premium,nao
+2026-11-23,depois,futebol,Chuteira de campo resistente,premium,nao
+2026-11-24,depois,corrida,Tênis de amortecimento máximo,economica,nao
+2026-11-25,depois,futebol,Chuteira de campo leve,premium,nao

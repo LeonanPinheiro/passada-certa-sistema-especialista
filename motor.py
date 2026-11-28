@@ -6,6 +6,74 @@ PASTA_DO_PROJETO = os.path.dirname(os.path.abspath(__file__))
 CAMINHO_REGRAS = os.path.join(PASTA_DO_PROJETO, "base", "regras.json")
 
 
+# valores aceitos em cada pergunta
+OPCOES = {
+    "modalidade": ["corrida", "futebol"],
+    "pisada": ["neutra", "pronada", "supinada", "nao_sei"],
+    "terreno": ["asfalto", "trilha"],
+    "objetivo": ["treino", "prova"],
+    "campo": ["natural", "sintetico", "salao"],
+    "posicao": ["goleiro", "defensor", "meia", "atacante"],
+    "frequencia": ["1", "2_ou_mais"],
+    "pe_largo": ["sim", "nao"],
+    "orcamento": ["baixo", "medio", "alto"],
+}
+
+# perguntas que precisam ser respondidas em cada modalidade
+PERGUNTAS_CORRIDA = ["km_semana", "pisada", "peso", "terreno", "objetivo"]
+PERGUNTAS_FUTEBOL = ["campo", "posicao", "frequencia"]
+PERGUNTAS_GERAIS = ["pe_largo", "orcamento"]
+
+# limites pra barrar número absurdo
+KM_MAXIMO = 250
+PESO_MINIMO = 30
+PESO_MAXIMO = 200
+
+
+def eh_numero(valor):
+    # bool também é int no python, por isso a checagem extra
+    return type(valor) in (int, float) and type(valor) != bool
+
+
+def validar_entradas(respostas):
+    erros = []
+
+    modalidade = respostas.get("modalidade")
+    if modalidade not in OPCOES["modalidade"]:
+        erros.append("Escolha a modalidade: corrida ou futebol.")
+        return erros
+
+    if modalidade == "corrida":
+        obrigatorias = PERGUNTAS_CORRIDA + PERGUNTAS_GERAIS
+    else:
+        obrigatorias = PERGUNTAS_FUTEBOL + PERGUNTAS_GERAIS
+
+    for pergunta in obrigatorias:
+        valor = respostas.get(pergunta)
+        if valor is None or valor == "":
+            erros.append("A pergunta '" + pergunta + "' não foi respondida.")
+        elif pergunta in OPCOES and valor not in OPCOES[pergunta]:
+            erros.append("Valor inválido em '" + pergunta + "': " + str(valor))
+
+    if modalidade == "corrida":
+        km = respostas.get("km_semana")
+        peso = respostas.get("peso")
+
+        if km is not None and km != "":
+            if not eh_numero(km):
+                erros.append("Quilômetros por semana precisa ser um número.")
+            elif km < 0 or km > KM_MAXIMO:
+                erros.append("Quilômetros por semana deve estar entre 0 e " + str(KM_MAXIMO) + ".")
+
+        if peso is not None and peso != "":
+            if not eh_numero(peso):
+                erros.append("Peso precisa ser um número.")
+            elif peso < PESO_MINIMO or peso > PESO_MAXIMO:
+                erros.append("Peso deve estar entre " + str(PESO_MINIMO) + " e " + str(PESO_MAXIMO) + " kg.")
+
+    return erros
+
+
 def carregar_regras(caminho=CAMINHO_REGRAS):
     with open(caminho, encoding="utf-8") as arquivo:
         dados = json.load(arquivo)

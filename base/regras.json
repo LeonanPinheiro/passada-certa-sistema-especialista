@@ -1,0 +1,336 @@
+{
+  "empresa": "Passada Certa Esportes",
+  "dominio": "Recomendação de calçados esportivos (corrida e futebol)",
+  "regras": [
+    {
+      "id": "R01", "camada": 1,
+      "descricao": "Quem corre mais de 30 km por semana é corredor de volume e precisa de durabilidade.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "km_semana", "op": ">", "valor": 30}
+      ],
+      "entao": {"perfil": "corredor_volume"}, "certeza": 0.9
+    },
+    {
+      "id": "R02", "camada": 1,
+      "descricao": "Entre 15 e 30 km por semana o corredor já tem rotina, mas ainda não é de alto volume.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "km_semana", "op": ">=", "valor": 15},
+        {"fato": "km_semana", "op": "<=", "valor": 30}
+      ],
+      "entao": {"perfil": "corredor_intermediario"}, "certeza": 0.85
+    },
+    {
+      "id": "R03", "camada": 1,
+      "descricao": "Menos de 15 km por semana indica corredor iniciante.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "km_semana", "op": "<", "valor": 15}
+      ],
+      "entao": {"perfil": "corredor_iniciante"}, "certeza": 0.9
+    },
+    {
+      "id": "R04", "camada": 1,
+      "descricao": "Pisada pronada (pé gira para dentro) pede tênis com suporte de estabilidade.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "pisada", "op": "==", "valor": "pronada"}
+      ],
+      "entao": {"suporte": "estabilidade"}, "certeza": 0.9
+    },
+    {
+      "id": "R05", "camada": 1,
+      "descricao": "Pisada neutra ou supinada se adapta bem a tênis neutro, sem apoio medial.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "pisada", "op": "in", "valor": ["neutra", "supinada"]}
+      ],
+      "entao": {"suporte": "neutro"}, "certeza": 0.85
+    },
+    {
+      "id": "R06", "camada": 1,
+      "descricao": "Cliente não sabe a pisada e pesa 85 kg ou mais: por segurança, indicar estabilidade (palpite do vendedor).",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "pisada", "op": "==", "valor": "nao_sei"},
+        {"fato": "peso", "op": ">=", "valor": 85}
+      ],
+      "entao": {"suporte": "estabilidade"}, "certeza": 0.6
+    },
+    {
+      "id": "R07", "camada": 1,
+      "descricao": "Cliente não sabe a pisada e pesa menos de 85 kg: o mais provável é que um tênis neutro sirva (palpite do vendedor).",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "pisada", "op": "==", "valor": "nao_sei"},
+        {"fato": "peso", "op": "<", "valor": 85}
+      ],
+      "entao": {"suporte": "neutro"}, "certeza": 0.6
+    },
+    {
+      "id": "R08", "camada": 2,
+      "descricao": "Quem compra para treinar precisa de um tênis para o uso do dia a dia.",
+      "se": [
+        {"fato": "objetivo", "op": "==", "valor": "treino"}
+      ],
+      "entao": {"uso": "treino_diario"}, "certeza": 0.95
+    },
+    {
+      "id": "R09", "camada": 2,
+      "descricao": "Corredor intermediário ou de volume que vai fazer prova pode usar um tênis de competição.",
+      "se": [
+        {"fato": "objetivo", "op": "==", "valor": "prova"},
+        {"fato": "perfil", "op": "in", "valor": ["corredor_intermediario", "corredor_volume"]}
+      ],
+      "entao": {"uso": "competicao"}, "certeza": 0.85
+    },
+    {
+      "id": "R10", "camada": 2,
+      "descricao": "Iniciante deve correr a prova com o mesmo tipo de tênis em que treina, para evitar lesões.",
+      "se": [
+        {"fato": "objetivo", "op": "==", "valor": "prova"},
+        {"fato": "perfil", "op": "==", "valor": "corredor_iniciante"}
+      ],
+      "entao": {"uso": "treino_diario"}, "certeza": 0.8
+    },
+    {
+      "id": "R11", "camada": 3,
+      "descricao": "Corrida em trilha exige solado com cravos e proteção, independente do perfil.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "corrida"},
+        {"fato": "terreno", "op": "==", "valor": "trilha"}
+      ],
+      "entao": {"categoria": "tenis_trail"}, "certeza": 0.95
+    },
+    {
+      "id": "R12", "camada": 3,
+      "descricao": "No asfalto, para competição, o indicado é um tênis leve de performance.",
+      "se": [
+        {"fato": "terreno", "op": "==", "valor": "asfalto"},
+        {"fato": "uso", "op": "==", "valor": "competicao"}
+      ],
+      "entao": {"categoria": "tenis_performance"}, "certeza": 0.85
+    },
+    {
+      "id": "R13", "camada": 3,
+      "descricao": "Treino no asfalto com necessidade de suporte: tênis de estabilidade.",
+      "se": [
+        {"fato": "terreno", "op": "==", "valor": "asfalto"},
+        {"fato": "uso", "op": "==", "valor": "treino_diario"},
+        {"fato": "suporte", "op": "==", "valor": "estabilidade"}
+      ],
+      "entao": {"categoria": "tenis_estabilidade"}, "certeza": 0.9
+    },
+    {
+      "id": "R14", "camada": 3,
+      "descricao": "Corredor de volume com pisada neutra precisa de muito amortecimento para aguentar a quilometragem.",
+      "se": [
+        {"fato": "terreno", "op": "==", "valor": "asfalto"},
+        {"fato": "uso", "op": "==", "valor": "treino_diario"},
+        {"fato": "suporte", "op": "==", "valor": "neutro"},
+        {"fato": "perfil", "op": "==", "valor": "corredor_volume"}
+      ],
+      "entao": {"categoria": "tenis_amortecido"}, "certeza": 0.85
+    },
+    {
+      "id": "R15", "camada": 3,
+      "descricao": "Iniciante ou intermediário com pisada neutra fica bem com um tênis neutro versátil.",
+      "se": [
+        {"fato": "terreno", "op": "==", "valor": "asfalto"},
+        {"fato": "uso", "op": "==", "valor": "treino_diario"},
+        {"fato": "suporte", "op": "==", "valor": "neutro"},
+        {"fato": "perfil", "op": "in", "valor": ["corredor_iniciante", "corredor_intermediario"]}
+      ],
+      "entao": {"categoria": "tenis_neutro_versatil"}, "certeza": 0.85
+    },
+    {
+      "id": "R16", "camada": 1,
+      "descricao": "Quem joga 2 ou mais vezes por semana desgasta mais o calçado: jogador assíduo.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "frequencia", "op": "==", "valor": "2_ou_mais"}
+      ],
+      "entao": {"perfil": "jogador_assiduo"}, "certeza": 0.9
+    },
+    {
+      "id": "R17", "camada": 1,
+      "descricao": "Quem joga 1 vez por semana é jogador casual.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "frequencia", "op": "==", "valor": "1"}
+      ],
+      "entao": {"perfil": "jogador_casual"}, "certeza": 0.9
+    },
+    {
+      "id": "R18", "camada": 3,
+      "descricao": "Atacante em campo de grama natural precisa de chuteira leve para ganhar velocidade.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "campo", "op": "==", "valor": "natural"},
+        {"fato": "posicao", "op": "==", "valor": "atacante"}
+      ],
+      "entao": {"categoria": "chuteira_campo_leve"}, "certeza": 0.85
+    },
+    {
+      "id": "R19", "camada": 3,
+      "descricao": "Goleiro, defensor e meia em grama natural precisam de chuteira mais resistente e firme.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "campo", "op": "==", "valor": "natural"},
+        {"fato": "posicao", "op": "in", "valor": ["goleiro", "defensor", "meia"]}
+      ],
+      "entao": {"categoria": "chuteira_campo_resistente"}, "certeza": 0.85
+    },
+    {
+      "id": "R20", "camada": 3,
+      "descricao": "Grama sintética pede chuteira society, com solado de borracha e travas baixas.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "campo", "op": "==", "valor": "sintetico"}
+      ],
+      "entao": {"categoria": "chuteira_society"}, "certeza": 0.95
+    },
+    {
+      "id": "R21", "camada": 3,
+      "descricao": "Quadra de salão pede tênis de futsal com sola lisa, que não escorrega nem risca o piso.",
+      "se": [
+        {"fato": "modalidade", "op": "==", "valor": "futebol"},
+        {"fato": "campo", "op": "==", "valor": "salao"}
+      ],
+      "entao": {"categoria": "tenis_futsal"}, "certeza": 0.95
+    },
+    {
+      "id": "R22", "camada": 3,
+      "descricao": "Cliente com pé largo deve experimentar modelos de forma larga para evitar bolhas e dor.",
+      "se": [
+        {"fato": "pe_largo", "op": "==", "valor": "sim"}
+      ],
+      "entao": {"observacao": "forma_larga"}, "certeza": 0.9
+    },
+    {
+      "id": "R23", "camada": 4,
+      "descricao": "Orçamento alto: oferecer a linha premium (acima de R$ 600).",
+      "se": [
+        {"fato": "orcamento", "op": "==", "valor": "alto"}
+      ],
+      "entao": {"linha_preco": "premium"}, "certeza": 0.95
+    },
+    {
+      "id": "R24", "camada": 4,
+      "descricao": "Orçamento médio: oferecer a linha intermediária (R$ 300 a R$ 600).",
+      "se": [
+        {"fato": "orcamento", "op": "==", "valor": "medio"}
+      ],
+      "entao": {"linha_preco": "intermediaria"}, "certeza": 0.95
+    },
+    {
+      "id": "R25", "camada": 4,
+      "descricao": "Orçamento baixo na corrida: existe linha econômica (até R$ 300) para todas as categorias, exceto tênis de competição.",
+      "se": [
+        {"fato": "orcamento", "op": "==", "valor": "baixo"},
+        {"fato": "categoria", "op": "in", "valor": ["tenis_trail", "tenis_estabilidade", "tenis_amortecido", "tenis_neutro_versatil"]}
+      ],
+      "entao": {"linha_preco": "economica"}, "certeza": 0.85
+    },
+    {
+      "id": "R26", "camada": 4,
+      "descricao": "Jogador casual com orçamento baixo: a linha econômica atende bem.",
+      "se": [
+        {"fato": "orcamento", "op": "==", "valor": "baixo"},
+        {"fato": "perfil", "op": "==", "valor": "jogador_casual"}
+      ],
+      "entao": {"linha_preco": "economica"}, "certeza": 0.85
+    },
+    {
+      "id": "R27", "camada": 4,
+      "descricao": "Jogador assíduo com orçamento baixo: linha econômica, mas pode durar pouco com o uso frequente.",
+      "se": [
+        {"fato": "orcamento", "op": "==", "valor": "baixo"},
+        {"fato": "perfil", "op": "==", "valor": "jogador_assiduo"}
+      ],
+      "entao": {"linha_preco": "economica"}, "certeza": 0.6
+    },
+    {
+      "id": "R28", "camada": 5,
+      "descricao": "Categoria trail com linha de preço definida: recomendar tênis de trilha.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_trail"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis de trilha com cravos e proteção na biqueira"}, "certeza": 0.95
+    },
+    {
+      "id": "R29", "camada": 5,
+      "descricao": "Categoria performance com linha de preço definida: recomendar tênis de competição.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_performance"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis leve de competição com entressola responsiva"}, "certeza": 0.85
+    },
+    {
+      "id": "R30", "camada": 5,
+      "descricao": "Categoria estabilidade com linha de preço definida: recomendar tênis de estabilidade.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_estabilidade"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis de estabilidade com apoio no arco medial"}, "certeza": 0.9
+    },
+    {
+      "id": "R31", "camada": 5,
+      "descricao": "Categoria amortecido com linha de preço definida: recomendar tênis de amortecimento máximo.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_amortecido"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis de amortecimento máximo para alta quilometragem"}, "certeza": 0.9
+    },
+    {
+      "id": "R32", "camada": 5,
+      "descricao": "Categoria neutro versátil com linha de preço definida: recomendar tênis neutro de treino.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_neutro_versatil"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis neutro versátil para treinos do dia a dia"}, "certeza": 0.9
+    },
+    {
+      "id": "R33", "camada": 5,
+      "descricao": "Categoria chuteira de campo leve com linha de preço definida: recomendar chuteira de velocidade.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "chuteira_campo_leve"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Chuteira de campo leve com travas para velocidade"}, "certeza": 0.85
+    },
+    {
+      "id": "R34", "camada": 5,
+      "descricao": "Categoria chuteira de campo resistente com linha de preço definida: recomendar chuteira reforçada.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "chuteira_campo_resistente"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Chuteira de campo com cabedal reforçado e travas FG"}, "certeza": 0.85
+    },
+    {
+      "id": "R35", "camada": 5,
+      "descricao": "Categoria society com linha de preço definida: recomendar chuteira society.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "chuteira_society"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Chuteira society com solado de borracha (TF)"}, "certeza": 0.95
+    },
+    {
+      "id": "R36", "camada": 5,
+      "descricao": "Categoria futsal com linha de preço definida: recomendar tênis de futsal.",
+      "se": [
+        {"fato": "categoria", "op": "==", "valor": "tenis_futsal"},
+        {"fato": "linha_preco", "op": "in", "valor": ["economica", "intermediaria", "premium"]}
+      ],
+      "entao": {"recomendacao": "Tênis de futsal com sola lisa de borracha (IC)"}, "certeza": 0.95
+    }
+  ]
+}

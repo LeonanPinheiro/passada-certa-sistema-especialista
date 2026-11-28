@@ -3,6 +3,8 @@
 Trabalho da disciplina **Programação de Sistemas Especialistas** — Ciência da Computação, Universidade Veiga de Almeida.
 Aluno: **Leonan Pinheiro Costa**
 
+**App online (sem instalar nada):** https://passada-certa.streamlit.app/
+
 ## 1. Contexto de negócio
 
 A **Passada Certa Esportes** é uma loja (fictícia) de artigos esportivos focada em corrida e futebol.
@@ -17,9 +19,11 @@ recomenda a categoria de calçado e a linha de preço, **explicando o porquê** 
 
 ## 2. Como rodar
 
-Precisa de Python 3.10 ou mais novo.
+Precisa de **Python 3.11 ou mais novo** (exigência do Streamlit 1.67). Testado com Python 3.14 no Windows.
 
 ```bash
+git clone https://github.com/LeonanPinheiro/passada-certa-sistema-especialista.git
+cd passada-certa-sistema-especialista
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -32,6 +36,12 @@ Outras formas de testar:
 python motor.py          # teste rápido no terminal com 3 clientes de exemplo
 python -m pytest -v      # testes automatizados
 ```
+
+Se der problema:
+- `streamlit não é reconhecido como comando`: use `python -m streamlit run app.py` (como acima).
+- Erro ao instalar o Streamlit: confira a versão com `python --version` (precisa ser 3.11+).
+- Para não misturar com outras bibliotecas, dá para usar um ambiente virtual:
+  `python -m venv .venv`, depois `.venv\Scripts\activate` (Windows) ou `source .venv/bin/activate` (Linux/Mac).
 
 ## 3. Estrutura do projeto
 

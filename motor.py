@@ -45,3 +45,42 @@ def avaliar_condicao(condicao, fatos):
 
     # operador escrito errado no JSON
     raise ValueError("Operador desconhecido: " + str(op))
+
+
+def regra_pode_disparar(regra, fatos):
+    # a regra só dispara se TODAS as condições forem verdadeiras
+    for condicao in regra["se"]:
+        if not avaliar_condicao(condicao, fatos):
+            return False
+    return True
+
+
+def encadeamento_para_frente(fatos_do_cliente, regras):
+    fatos = dict(fatos_do_cliente)  # copia pra não mexer no original
+    trilha = []
+
+    achou_fato_novo = True
+    while achou_fato_novo:
+        achou_fato_novo = False
+
+        for regra in regras:
+            nome = list(regra["entao"])[0]
+            valor = regra["entao"][nome]
+
+            # se esse fato já foi concluído, pula (não sobrescreve)
+            if nome in fatos:
+                continue
+
+            if regra_pode_disparar(regra, fatos):
+                fatos[nome] = valor
+                trilha.append({
+                    "regra": regra["id"],
+                    "descricao": regra["descricao"],
+                    "condicoes": regra["se"],
+                    "fato": nome,
+                    "valor": valor,
+                    "certeza_regra": regra["certeza"],
+                })
+                achou_fato_novo = True
+
+    return fatos, trilha
